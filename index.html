@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Cube Worlds - Play Free Online Minecraft-Style Building Game | 255+ Blocks</title>
+    <meta name="description" content="Play Cube Worlds online for free! Build anything with 255+ blocks in creative mode. Fly, use NoClip, explore infinite worlds. No downloads, no mobs, just pure building fun in your browser!">
+    <meta name="keywords" content="Cube Worlds, CubeWorlds, Minecraft Classic, online building game, sandbox game, creative mode, browser game, free game, block building, voxel game, no download game, Minecraft-like game, peaceful mode, 255 blocks">
+    <meta name="author" content="CubeWorld.online">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://cubeworld.online/">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cube Worlds - Free Minecraft-Style Building Game | 255+ Blocks">
+    <meta property="og:description" content="Build anything with 255+ blocks! Fly, use NoClip, explore infinite worlds in creative mode. No downloads, no mobs, play instantly in your browser!">
+    <meta property="og:url" content="https://cubeworld.online/">
+    <meta property="og:site_name" content="CubeWorld Online">
+    <meta property="og:image" content="https://cubeworld.online/og-image.jpg">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cube Worlds - Minecraft-Style Building Game">
+    <meta name="twitter:description" content="Build anything with 255+ blocks in creative mode! Fly, NoClip, infinite worlds. Play free in your browser!">
+    <meta name="twitter:image" content="https://cubeworld.online/twitter-card.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎃</text></svg>">
+    
+    <!-- Tailwind CSS CDN with SRI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Flag Icons CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
+    
+    <!-- Custom Styles for Halloween Theme -->
+    <style>
+        /* CSS Variables for Halloween Theme */
+        :root {
+            --halloween-orange: #FF6B35;
+            --halloween-purple: #7B2CBF;
+            --halloween-dark-purple: #3C096C;
+            --halloween-gold: #FF9500;
+            --apple-blue: #007AFF;
+            --apple-purple: #5856D6;
+        }
+        
+        /* Global Styles */
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a0033 50%, #2d0052 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Spiderweb Background Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, rgba(123, 44, 207, 0.05) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(123, 44, 207, 0.05) 1px, transparent 1px);
+            background-size: 100px 100px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Halloween Glow Animation */
+        @keyframes glow-pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 107, 53, 0.3), 0 0 40px rgba(123, 44, 207, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 107, 53, 0.5), 0 0 60px rgba(123, 44, 207, 0.4);
+            }
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        /* Spooky Text Glow */
+        @keyframes text-glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 107, 53, 0.5), 0 0 20px rgba(255, 107, 53, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 107, 53, 0.8), 0 0 40px rgba(255, 149, 0, 0.6);
+            }
+        }
+        
+        /* Glass Card Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 20px;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 107, 53, 0.1);
+            border-top: 4px solid var(--halloween-orange);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Iframe Container */
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(255, 107, 53, 0.3);
+        }
+        
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+        }
+        
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--halloween-orange), var(--halloween-purple));
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Pumpkin Decoration */
+        .pumpkin-decoration {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Halloween Button Styles */
+        .halloween-btn {
+            background: linear-gradient(135deg, var(--halloween-orange), var(--halloween-gold));
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .halloween-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.6);
+        }
+        
+        /* Purple Button Variant */
+        .purple-btn {
+            background: linear-gradient(135deg, var(--halloween-purple), var(--halloween-dark-purple));
+            box-shadow: 0 4px 15px rgba(123, 44, 207, 0.4);
+        }
+        
+        .purple-btn:hover {
+            box-shadow: 0 6px 25px rgba(123, 44, 207, 0.6);
+        }
+        
+        /* Language Switcher - Ensure full button clickability */
+        #lang-toggle,
+        .lang-option {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        #lang-toggle > *,
+        .lang-option > * {
+            pointer-events: none;
+        }
+        
+        /* Flag Icons Styling */
+        .flag-icon-large {
+            width: 24px;
+            height: 18px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            display: inline-block;
+        }
+        
+        .flag-icon-menu {
+            width: 28px;
+            height: 21px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            display: inline-block;
+        }
+        
+    </style>
+</head>
+<body class="text-white font-sans relative z-10">
+
+    <!-- Header -->
+    <header class="py-6 px-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold flex items-center gap-2">
+                <span class="pumpkin-decoration text-4xl">🎃</span>
+                <span style="animation: text-glow 2s ease-in-out infinite;">CubeWorld</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <nav class="hidden md:flex gap-6">
+                    <a href="#play-now" class="hover:text-orange-400 transition" data-i18n-nav="play">Play</a>
+                    <a href="#about" class="hover:text-orange-400 transition" data-i18n-nav="about">About</a>
+                    <a href="#features" class="hover:text-orange-400 transition" data-i18n-nav="features">Features</a>
+                    <a href="#how-to-play" class="hover:text-orange-400 transition" data-i18n-nav="howto">How to Play</a>
+                </nav>
+                <!-- Language Switcher -->
+                <div class="relative">
+                    <button id="lang-toggle" class="flex items-center gap-2 px-3 py-2 bg-purple-900/50 hover:bg-purple-800/70 rounded-lg transition backdrop-blur-sm border border-purple-500/30">
+                        <span id="current-flag" class="fi fi-gb flag-icon-large"></span>
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="lang-menu" class="hidden absolute right-0 mt-2 w-56 bg-purple-900/95 backdrop-blur-md rounded-lg shadow-xl border border-purple-500/50 overflow-hidden z-50">
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="en">
+                            <span class="fi fi-gb flag-icon-menu"></span>
+                            <span class="font-medium">English</span>
+                        </button>
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="zh">
+                            <span class="fi fi-cn flag-icon-menu"></span>
+                            <span class="font-medium">简体中文</span>
+                        </button>
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="ja">
+                            <span class="fi fi-jp flag-icon-menu"></span>
+                            <span class="font-medium">日本語</span>
+                        </button>
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="ko">
+                            <span class="fi fi-kr flag-icon-menu"></span>
+                            <span class="font-medium">한국어</span>
+                        </button>
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="de">
+                            <span class="fi fi-de flag-icon-menu"></span>
+                            <span class="font-medium">Deutsch</span>
+                        </button>
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="es">
+                            <span class="fi fi-es flag-icon-menu"></span>
+                            <span class="font-medium">Español</span>
+                        </button>
+                        <button class="lang-option w-full px-4 py-3 hover:bg-purple-800/80 transition flex items-center gap-3 text-left" data-lang="hi">
+                            <span class="fi fi-in flag-icon-menu"></span>
+                            <span class="font-medium">हिन्दी</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-4 text-center">
+        <div class="container mx-auto max-w-4xl">
+            <div class="mb-6 text-6xl pumpkin-decoration">
+                🎃 👻 🕷️
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6" style="animation: text-glow 2s ease-in-out infinite;">
+                CubeWorlds
+            </h1>
+            <p class="text-xl md:text-2xl mb-4 text-purple-300" data-i18n="hero.subtitle">
+                Halloween Edition - Spooky 3D Puzzle Adventure
+            </p>
+            <p class="text-lg md:text-xl mb-8 text-gray-300 max-w-2xl mx-auto" data-i18n="hero.description">
+                Dive into a mesmerizing world of cubes and challenges this Halloween season. 
+                Play instantly in your browser - no download required!
+            </p>
+            <a href="#play-now" class="halloween-btn inline-block px-8 py-4 text-lg font-bold text-white rounded-full" data-i18n="hero.cta">
+                🎮 Play Now - It's Free!
+            </a>
+        </div>
+    </section>
+
+    <!-- Social Share Bar -->
+    <section class="py-4 px-4 sticky top-0 z-50 backdrop-blur-md bg-black/30">
+        <div class="container mx-auto flex justify-center items-center gap-4 flex-wrap">
+            <span class="text-sm text-gray-300">Share the Fun:</span>
+            <button onclick="shareToFacebook()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition text-sm font-medium">
+                📘 Facebook
+            </button>
+            <button onclick="shareToTwitter()" class="px-4 py-2 bg-sky-500 hover:bg-sky-600 rounded-lg transition text-sm font-medium">
+                🐦 Twitter
+            </button>
+            <button onclick="shareToWhatsApp()" class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg transition text-sm font-medium">
+                💬 WhatsApp
+            </button>
+            <button onclick="copyLink()" class="px-4 py-2 purple-btn rounded-lg transition text-sm font-medium">
+                🔗 Copy Link
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12 max-w-7xl">
+        
+        <!-- Game Section -->
+        <section id="play-now" class="mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-8 flex items-center justify-center gap-3">
+                <span>🎮</span>
+                <span>Play Online Now</span>
+                <span>🎮</span>
+            </h2>
+            <div class="glass-card p-4 md:p-8">
+                <div id="game-loading" class="text-center py-20">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-gray-300">Loading your spooky adventure...</p>
+                </div>
+                <div id="game-container" class="iframe-container" style="display: none;">
+                    <iframe 
+                        id="game-frame"
+                        src="https://cloud.onlinegames.io/games/2025/html/cube-worlds/index-og.html" 
+                        allowfullscreen
+                        loading="lazy"
+                        title="CubeWorlds Game"
+                        allow="gamepad; fullscreen"
+                    ></iframe>
+                </div>
+                <div class="text-center mt-6 flex flex-col items-center gap-3">
+                    <button id="fullscreen-btn" class="halloween-btn px-6 py-3 rounded-lg font-bold text-white flex items-center gap-2 hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                        </svg>
+                        <span data-i18n="game.fullscreenBtn">Enter Fullscreen Mode</span>
+                    </button>
+                    <p class="text-sm text-gray-400" data-i18n="game.tip">💡 Click the button above for the best gaming experience!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keyboard Controls Section -->
+        <section id="keyboard-controls" class="mb-20">
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-4xl font-bold mb-8 flex items-center gap-3">
+                    <span>⌨️</span>
+                    <span data-i18n="controls.mainTitle">Keyboard Controls</span>
+                    <span>🎮</span>
+                </h2>
+                
+                <!-- Controls Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    
+                    <!-- Basic Movement -->
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.move">Move</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">W A S D</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.jump">Jump</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">SPACE</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.destroy">Destroy Block</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">Left Click</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.place">Place Block</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">Right Click</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.inventory">Inventory</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">B</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.setSpawn">Set Spawn</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">Enter</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.respawn">Respawn</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">R</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.toggleFog">Toggle Fog</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.speed">Speed Boost</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">Left SHIFT</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.halfSpeed">Half Speed</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">Left CTRL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.fly">Fly</span>
+                            <span class="text-white font-mono text-sm bg-black/50 px-2 py-1 rounded">Z (Q↑ / E↓)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.noclip">NoClip</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">X</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.thirdPerson">Third Person</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.zoomScroll">Zoom Scroll</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">C</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.hideGUI">Hide GUI</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F1</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.smoothCamera">Smooth Camera</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F8</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.dropBlock">Drop Block</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">G</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.hotbarSwitch">Hotbar Switch</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">Left ALT</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.showAxis">Show Axis Lines</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.autoRotate">Auto-rotate</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F6</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-purple-900/40 to-black/40 rounded-lg p-4 border border-orange-500/30 hover:border-orange-500/60 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-orange-400 font-bold" data-i18n="controls.hideFPS">Hide FPS</span>
+                            <span class="text-white font-mono text-lg bg-black/50 px-3 py-1 rounded">F3</span>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Pro Tips -->
+                <div class="mt-8 bg-orange-900/20 border-l-4 border-orange-500 p-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2">
+                        <span>💡</span>
+                        <span data-i18n="controls.proTips">Pro Tips</span>
+                    </h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">•</span>
+                            <span data-i18n="controls.tip1">Press <strong class="text-orange-400">Z</strong> to fly and <strong class="text-orange-400">Q/E</strong> to move up/down. Flying makes building tall structures much easier!</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">•</span>
+                            <span data-i18n="controls.tip2">Use <strong class="text-orange-400">X (NoClip)</strong> to pass through blocks - perfect for exploring cave interiors or building inside mountains.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">•</span>
+                            <span data-i18n="controls.tip3">Hold <strong class="text-orange-400">CTRL</strong> for precision building (half speed), or <strong class="text-orange-400">SHIFT</strong> to cover ground quickly.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400 mt-1">•</span>
+                            <span data-i18n="controls.tip4">Press <strong class="text-orange-400">Enter</strong> to set your spawn point, then use <strong class="text-orange-400">R</strong> to respawn there anytime.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="mb-20">
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-4xl font-bold mb-6 flex items-center gap-3">
+                    <span>🧊</span>
+                    <span>About CubeWorlds</span>
+                </h2>
+                <div class="space-y-4 text-lg text-gray-300 leading-relaxed">
+                    <p>
+                        Remember those endless summer afternoons building castles and digging tunnels in <a href="https://www.onlinegames.io/cube-worlds/" class="text-orange-400 hover:underline" target="_blank" rel="noopener">Minecraft Classic</a>? <strong class="text-orange-400">Cube Worlds</strong> brings back that exact feeling, but even more casual. It's the kind of block game you can fire up when you're between classes, stuck inside on a rainy day, or just in the mood to zone out and make something awesome.
+                    </p>
+                    <p>
+                        There's no survival pressure, no mobs creeping up behind you. It's just you, your blocks, and a wide open sandbox world that's waiting to be shaped. Whether you're laying down pixel-perfect cities or trying to recreate your dream treehouse from fourth grade, this game's got you covered.
+                    </p>
+                    <p>
+                        The map is <strong class="text-purple-400">huge</strong>, terrain goes on forever, and you've got <strong class="text-orange-400">over 255 different blocks</strong> to work with: grass, stone, glass, lava, flowers, beds, torches, rails... You name it. And since nothing's trying to eat you, you've got all the time in the world to just chill and build in <strong class="text-purple-400">full creative mode</strong> with flying, NoClip, camera controls, and more.
+                    </p>
+                    <p>
+                        Best of all? <span class="text-purple-400 font-bold">No download, no installation, no registration required.</span> Just click play and dive straight into the action. CubeWorlds is optimized for both desktop and mobile devices, offering smooth controls and fast performance right in your browser. Perfect for short breaks or long build sessions!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="mb-20">
+            <h2 class="text-4xl font-bold text-center mb-12 flex items-center justify-center gap-3">
+                <span>⭐</span>
+                <span>Game Features</span>
+                <span>⭐</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Feature 1 -->
+                <div class="glass-card p-6 text-center">
+                    <div class="text-5xl mb-4">🧱</div>
+                    <h3 class="text-2xl font-bold mb-3 text-orange-400">255+ Block Types</h3>
+                    <p class="text-gray-300">
+                        From classic grass and stone to decorative pieces like ladders, glass, beds, torches, and rails. Build anything you can imagine with endless creative possibilities!
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-6 text-center">
+                    <div class="text-5xl mb-4">✈️</div>
+                    <h3 class="text-2xl font-bold mb-3 text-purple-400">Full Creative Mode</h3>
+                    <p class="text-gray-300">
+                        Fly freely (Z key), use NoClip mode (X key) to pass through blocks, adjust camera angles, and explore your builds from any perspective. Total creative freedom!
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-6 text-center">
+                    <div class="text-5xl mb-4">🎮</div>
+                    <h3 class="text-2xl font-bold mb-3 text-orange-400">Smooth Controls</h3>
+                    <p class="text-gray-300">
+                        Fast performance in-browser with intuitive keyboard and mouse controls. Speed boost (SHIFT), precision mode (CTRL), and more for perfect building!
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-6 text-center">
+                    <div class="text-5xl mb-4">🌍</div>
+                    <h3 class="text-2xl font-bold mb-3 text-purple-400">Infinite World</h3>
+                    <p class="text-gray-300">
+                        Huge map with terrain that goes on forever. No boundaries, no limits. Set your spawn point (Enter) and explore as far as your imagination takes you!
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card p-6 text-center">
+                    <div class="text-5xl mb-4">😌</div>
+                    <h3 class="text-2xl font-bold mb-3 text-orange-400">Peaceful Mode</h3>
+                    <p class="text-gray-300">
+                        No survival pressure, no hostile mobs, no time limits. Just pure creative building fun. Perfect for relaxing and letting your creativity flow!
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card p-6 text-center">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-3 text-purple-400">Instant Play</h3>
+                    <p class="text-gray-300">
+                        No download, no installation, no registration. Play right in your browser with fast loading and smooth gameplay. Great for short breaks or long build sessions!
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- How to Play Section -->
+        <section id="how-to-play" class="mb-20">
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-4xl font-bold mb-8 flex items-center gap-3">
+                    <span>🎯</span>
+                    <span>How to Play</span>
+                </h2>
+                <div class="space-y-6">
+                    
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-xl font-bold">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-orange-400">Launch the Game</h3>
+                            <p class="text-gray-300">
+                                Click the "Play Now" button above to start the game instantly in your browser. Wait for the game to load (usually takes just a few seconds).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-xl font-bold">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-purple-400">Basic Controls</h3>
+                            <p class="text-gray-300">
+                                <strong>Move:</strong> W / A / S / D keys<br>
+                                <strong>Jump:</strong> SPACE bar<br>
+                                <strong>Destroy Block:</strong> Left Click<br>
+                                <strong>Place Block:</strong> Right Click<br>
+                                <strong>Open Inventory:</strong> B key (scroll through 255+ blocks!)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-xl font-bold">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-orange-400">Advanced Controls</h3>
+                            <p class="text-gray-300">
+                                <strong>Fly Mode:</strong> Z key (Q to fly up, E to fly down)<br>
+                                <strong>NoClip Mode:</strong> X key (pass through blocks!)<br>
+                                <strong>Speed Boost:</strong> Left SHIFT (cover ground quickly)<br>
+                                <strong>Precision Mode:</strong> Left CTRL (half speed for detailed work)<br>
+                                <strong>Third Person View:</strong> F5 key<br>
+                                <strong>Set Spawn Point:</strong> Enter key | <strong>Respawn:</strong> R key
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-xl font-bold">
+                            4
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-purple-400">Camera & View Options</h3>
+                            <p class="text-gray-300">
+                                <strong>Toggle Fog:</strong> F key<br>
+                                <strong>Zoom Scroll:</strong> C key<br>
+                                <strong>Hide GUI:</strong> F1 key<br>
+                                <strong>Hide FPS:</strong> F3 key<br>
+                                <strong>Auto-rotate:</strong> F6 key<br>
+                                <strong>Show Axis Lines:</strong> F7 key<br>
+                                <strong>Smooth Camera:</strong> F8 key
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-xl font-bold">
+                            5
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2 text-orange-400">Start Building & Exploring!</h3>
+                            <p class="text-gray-300">
+                                Hit <strong class="text-orange-400">B</strong> to open your inventory and check out all block options. Pick your favorites, assign them to your hotbar (Left ALT to switch hotbars). Find a cool spot—maybe a high hill or flat field—and start building! <strong class="text-purple-400">Right-click to place, left-click to destroy.</strong> Press <strong class="text-orange-400">Z to fly</strong> and admire your creations from above. No mobs, no pressure, just pure creative fun!
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-purple-900/50">
+        <div class="container mx-auto text-center">
+            <div class="mb-6 text-4xl">
+                🎃 👻 🕷️
+            </div>
+            <p class="text-gray-400 mb-4">
+                &copy; 2025 CubeWorld.online - All Rights Reserved
+            </p>
+            <p class="text-sm text-gray-500 mb-6">
+                CubeWorlds is a free online game. Play responsibly and enjoy the spooky adventure!
+            </p>
+            <div class="flex justify-center gap-6 text-sm">
+                <a href="#" class="text-purple-400 hover:text-purple-300 transition">Privacy Policy</a>
+                <a href="#" class="text-purple-400 hover:text-purple-300 transition">Terms of Service</a>
+                <a href="#" class="text-purple-400 hover:text-purple-300 transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="halloween-btn p-4 rounded-full text-2xl" title="Back to Top">
+        ⬆️
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast"></div>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Cube Worlds",
+        "description": "Play Cube Worlds online for free! Build anything with 255+ blocks in creative mode. Fly, use NoClip, explore infinite worlds. Inspired by Minecraft Classic with full creative freedom, peaceful mode, and smooth browser-based gameplay.",
+        "url": "https://cubeworld.online/",
+        "genre": ["Sandbox", "Building", "Creative", "Minecraft-like", "Voxel"],
+        "gamePlatform": ["Web Browser", "Desktop", "Mobile"],
+        "keywords": "minecraft classic, building game, sandbox, creative mode, 255 blocks, flying, noclip, peaceful mode",
+        "gameFeatures": ["255+ block types", "Flying mode", "NoClip mode", "Infinite world", "Creative mode", "Peaceful building", "No downloads required"],
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+        },
+        "applicationCategory": "Game",
+        "operatingSystem": "Any (Web Browser)",
+        "inLanguage": ["en", "zh", "ja", "ko", "de", "es", "hi"]
+    }
+    </script>
+
+    <!-- JavaScript -->
+    <script>
+        // ========================================
+        // Multi-Language System
+        // ========================================
+        
+        const translations = {
+            en: {
+                nav: {
+                    play: 'Play',
+                    about: 'About',
+                    features: 'Features',
+                    howto: 'How to Play'
+                },
+                hero: {
+                    subtitle: 'Halloween Edition - Spooky 3D Puzzle Adventure',
+                    description: 'Dive into a mesmerizing world of cubes and challenges this Halloween season. Play instantly in your browser - no download required!',
+                    cta: '🎮 Play Now - It\'s Free!'
+                },
+                controls: {
+                    mainTitle: 'Keyboard Controls',
+                    move: 'Move',
+                    jump: 'Jump',
+                    destroy: 'Destroy Block',
+                    place: 'Place Block',
+                    inventory: 'Inventory',
+                    setSpawn: 'Set Spawn',
+                    respawn: 'Respawn',
+                    toggleFog: 'Toggle Fog',
+                    speed: 'Speed Boost',
+                    halfSpeed: 'Half Speed',
+                    fly: 'Fly',
+                    noclip: 'NoClip',
+                    thirdPerson: 'Third Person',
+                    zoomScroll: 'Zoom Scroll',
+                    hideGUI: 'Hide GUI',
+                    smoothCamera: 'Smooth Camera',
+                    dropBlock: 'Drop Block',
+                    hotbarSwitch: 'Hotbar Switch',
+                    showAxis: 'Show Axis Lines',
+                    autoRotate: 'Auto-rotate',
+                    hideFPS: 'Hide FPS',
+                    proTips: 'Pro Tips',
+                    tip1: 'Press <strong class="text-orange-400">Z</strong> to fly and <strong class="text-orange-400">Q/E</strong> to move up/down. Flying makes building tall structures much easier!',
+                    tip2: 'Use <strong class="text-orange-400">X (NoClip)</strong> to pass through blocks - perfect for exploring cave interiors or building inside mountains.',
+                    tip3: 'Hold <strong class="text-orange-400">CTRL</strong> for precision building (half speed), or <strong class="text-orange-400">SHIFT</strong> to cover ground quickly.',
+                    tip4: 'Press <strong class="text-orange-400">Enter</strong> to set your spawn point, then use <strong class="text-orange-400">R</strong> to respawn there anytime.'
+                },
+                share: {
+                    title: 'Share the Fun:',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 Copy Link',
+                    copied: 'Link copied to clipboard! 🎉'
+                },
+                game: {
+                    title: '🎮 Play Online Now 🎮',
+                    loading: 'Loading your spooky adventure...',
+                    tip: '💡 Click the button above for the best gaming experience!',
+                    fullscreenBtn: 'Enter Fullscreen Mode'
+                },
+                about: {
+                    title: '🧊 About CubeWorlds',
+                    p1: '<strong class="text-orange-400">CubeWorlds</strong> is an innovative 3D puzzle game that challenges your spatial reasoning and problem-solving skills. Navigate through intricate cube-based environments where every move counts and every angle reveals new possibilities.',
+                    p2: 'This Halloween Edition brings a spooky twist to the classic gameplay. Immerse yourself in mysterious cubic worlds filled with shadows, surprises, and mind-bending puzzles. Whether you\'re a casual player looking for entertainment or a puzzle enthusiast seeking a challenge, CubeWorlds offers endless fun right in your browser.',
+                    p3: 'Best of all? <span class="text-purple-400 font-bold">No download, no installation, no registration required.</span> Just click play and dive straight into the action. CubeWorlds is optimized for both desktop and mobile devices, so you can enjoy the adventure anywhere, anytime.'
+                },
+                features: {
+                    title: '⭐ Game Features ⭐',
+                    f1: { title: '🎨 Stunning 3D Graphics', desc: 'Experience beautifully crafted 3D environments with smooth animations and eye-catching visual effects that bring the cubic worlds to life.' },
+                    f2: { title: '🧩 Challenging Puzzles', desc: 'Test your mind with increasingly complex puzzles that require strategic thinking, spatial awareness, and creative problem-solving skills.' },
+                    f3: { title: '🚀 No Download Required', desc: 'Play instantly in your web browser! No installation, no waiting, no hassle. Just pure gaming fun accessible with a single click.' },
+                    f4: { title: '📱 Mobile Friendly', desc: 'Fully optimized for mobile devices! Play on your phone or tablet with intuitive touch controls and responsive design.' },
+                    f5: { title: '🎃 Halloween Atmosphere', desc: 'Immerse yourself in a spooky Halloween-themed experience with mysterious environments, eerie sounds, and festive surprises.' },
+                    f6: { title: '🆓 100% Free Forever', desc: 'Enjoy unlimited gameplay absolutely free! No hidden costs, no subscriptions, no ads interrupting your adventure.' }
+                },
+                howto: {
+                    title: '🎯 How to Play',
+                    step1: { title: 'Launch the Game', desc: 'Click the "Play Now" button above to start the game instantly in your browser. Wait for the game to load (usually takes just a few seconds).' },
+                    step2: { title: 'Desktop Controls', desc: '<strong>Mouse:</strong> Click and drag to rotate the view and interact with cubes.<br><strong>Keyboard:</strong> Use arrow keys or WASD to navigate. Press Space to jump or interact.<br><strong>Scroll:</strong> Zoom in and out for better perspective.' },
+                    step3: { title: 'Mobile Controls', desc: '<strong>Touch & Swipe:</strong> Tap and swipe on the screen to move and rotate.<br><strong>Pinch:</strong> Pinch to zoom in and out.<br><strong>Tap:</strong> Tap on cubes to interact with them.' },
+                    step4: { title: 'Solve Puzzles & Progress', desc: 'Navigate through the cube worlds, solve spatial puzzles, and discover hidden paths. Each level presents unique challenges. Think creatively and explore every angle!' },
+                    step5: { title: 'Pro Tips', desc: '🎯 Take your time to observe the environment before making moves.<br>🔄 Try viewing puzzles from different angles for new perspectives.<br>💡 If stuck, step back and reassess the entire cube structure.<br>🔊 Turn on sound for a more immersive Halloween experience!' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - All Rights Reserved',
+                    disclaimer: 'CubeWorlds is a free online game. Play responsibly and enjoy the spooky adventure!',
+                    privacy: 'Privacy Policy',
+                    terms: 'Terms of Service',
+                    contact: 'Contact'
+                }
+            },
+            zh: {
+                nav: {
+                    play: '开始游戏',
+                    about: '关于游戏',
+                    features: '游戏特色',
+                    howto: '游戏攻略'
+                },
+                hero: {
+                    subtitle: '万圣节版 - 惊悚3D解谜冒险',
+                    description: '在这个万圣节季节，潜入充满方块和挑战的迷人世界。在浏览器中即刻开玩 - 无需下载！',
+                    cta: '🎮 立即开始 - 完全免费！'
+                },
+                controls: {
+                    mainTitle: '键盘操作',
+                    move: '移动',
+                    jump: '跳跃',
+                    destroy: '破坏方块',
+                    place: '放置方块',
+                    inventory: '背包',
+                    setSpawn: '设置出生点',
+                    respawn: '重生',
+                    toggleFog: '切换雾效',
+                    speed: '加速',
+                    halfSpeed: '减速',
+                    fly: '飞行',
+                    noclip: '穿墙模式',
+                    thirdPerson: '第三人称',
+                    zoomScroll: '缩放滚动',
+                    hideGUI: '隐藏界面',
+                    smoothCamera: '平滑相机',
+                    dropBlock: '丢弃方块',
+                    hotbarSwitch: '快捷栏切换',
+                    showAxis: '显示坐标轴',
+                    autoRotate: '自动旋转',
+                    hideFPS: '隐藏帧率',
+                    proTips: '专业技巧',
+                    tip1: '按 <strong class="text-orange-400">Z</strong> 进入飞行模式，用 <strong class="text-orange-400">Q/E</strong> 上升/下降。飞行让建造高建筑变得超级简单！',
+                    tip2: '使用 <strong class="text-orange-400">X (穿墙模式)</strong> 可以穿过方块 - 非常适合探索洞穴内部或在山体内建造。',
+                    tip3: '按住 <strong class="text-orange-400">CTRL</strong> 进行精确建造（半速），或按 <strong class="text-orange-400">SHIFT</strong> 快速移动。',
+                    tip4: '按 <strong class="text-orange-400">Enter</strong> 设置出生点，然后随时用 <strong class="text-orange-400">R</strong> 回到那里重生。'
+                },
+                share: {
+                    title: '分享乐趣：',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 复制链接',
+                    copied: '链接已复制到剪贴板！🎉'
+                },
+                game: {
+                    title: '🎮 在线游戏 🎮',
+                    loading: '正在加载您的惊悚冒险...',
+                    tip: '💡 点击上方按钮获得最佳游戏体验！',
+                    fullscreenBtn: '进入全屏模式'
+                },
+                about: {
+                    title: '🧊 关于方块世界',
+                    p1: '<strong class="text-orange-400">方块世界</strong>是一款创新的3D解谜游戏，挑战您的空间推理和解决问题的能力。在复杂的方块环境中导航，每一步都至关重要，每个角度都会揭示新的可能性。',
+                    p2: '这个万圣节版为经典玩法带来了惊悚的转折。沉浸在充满阴影、惊喜和烧脑谜题的神秘立方体世界中。无论您是寻求娱乐的休闲玩家，还是寻求挑战的解谜爱好者，方块世界都能在您的浏览器中提供无尽的乐趣。',
+                    p3: '最棒的是？<span class="text-purple-400 font-bold">无需下载、无需安装、无需注册。</span>只需点击游戏，直接开始行动。方块世界针对桌面和移动设备进行了优化，因此您可以随时随地享受冒险。'
+                },
+                features: {
+                    title: '⭐ 游戏特色 ⭐',
+                    f1: { title: '🎨 精美3D画面', desc: '体验精心打造的3D环境，流畅的动画和引人注目的视觉效果，让立方体世界栩栩如生。' },
+                    f2: { title: '🧩 挑战性谜题', desc: '用越来越复杂的谜题测试您的智力，需要战略思维、空间意识和创造性的解决问题能力。' },
+                    f3: { title: '🚀 无需下载', desc: '在网页浏览器中即刻开玩！无需安装、无需等待、无需麻烦。只需一键点击即可享受纯粹的游戏乐趣。' },
+                    f4: { title: '📱 移动端友好', desc: '完全针对移动设备优化！在手机或平板电脑上玩，配有直观的触控控制和响应式设计。' },
+                    f5: { title: '🎃 万圣节氛围', desc: '沉浸在惊悚的万圣节主题体验中，神秘的环境、诡异的声音和节日惊喜。' },
+                    f6: { title: '🆓 永久免费', desc: '享受完全免费的无限游戏！没有隐藏费用、没有订阅、没有广告打扰您的冒险。' }
+                },
+                howto: {
+                    title: '🎯 游戏攻略',
+                    step1: { title: '启动游戏', desc: '点击上方的"立即开始"按钮，在浏览器中即刻启动游戏。等待游戏加载（通常只需几秒钟）。' },
+                    step2: { title: '桌面端控制', desc: '<strong>鼠标：</strong>点击并拖动以旋转视图并与方块互动。<br><strong>键盘：</strong>使用方向键或WASD导航。按空格键跳跃或互动。<br><strong>滚轮：</strong>放大和缩小以获得更好的视角。' },
+                    step3: { title: '移动端控制', desc: '<strong>触摸和滑动：</strong>点击并在屏幕上滑动以移动和旋转。<br><strong>捏合：</strong>捏合以放大和缩小。<br><strong>点击：</strong>点击方块与它们互动。' },
+                    step4: { title: '解谜并前进', desc: '在方块世界中导航，解决空间谜题，发现隐藏路径。每个关卡都呈现独特的挑战。创造性地思考并探索每个角度！' },
+                    step5: { title: '专业提示', desc: '🎯 在采取行动之前花时间观察环境。<br>🔄 尝试从不同角度查看谜题以获得新视角。<br>💡 如果卡住了，退后一步重新评估整个方块结构。<br>🔊 打开声音以获得更身临其境的万圣节体验！' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - 版权所有',
+                    disclaimer: '方块世界是一款免费在线游戏。请负责任地游戏，享受惊悚冒险！',
+                    privacy: '隐私政策',
+                    terms: '服务条款',
+                    contact: '联系我们'
+                }
+            },
+            ja: {
+                nav: {
+                    play: 'プレイ',
+                    about: 'ゲームについて',
+                    features: '特徴',
+                    howto: '遊び方'
+                },
+                hero: {
+                    subtitle: 'ハロウィン版 - 不気味な3Dパズルアドベンチャー',
+                    description: 'このハロウィンシーズン、キューブと挑戦の魅惑的な世界に飛び込もう。ブラウザですぐにプレイ - ダウンロード不要！',
+                    cta: '🎮 今すぐプレイ - 無料です！'
+                },
+                controls: {
+                    mainTitle: 'キーボード操作',
+                    move: '移動',
+                    jump: 'ジャンプ',
+                    destroy: 'ブロック破壊',
+                    place: 'ブロック配置',
+                    inventory: 'インベントリ',
+                    setSpawn: 'スポーン設定',
+                    respawn: 'リスポーン',
+                    toggleFog: '霧切り替え',
+                    speed: 'スピードブースト',
+                    halfSpeed: '半速',
+                    fly: '飛行',
+                    noclip: 'NoClip',
+                    thirdPerson: '三人称',
+                    zoomScroll: 'ズームスクロール',
+                    hideGUI: 'GUI非表示',
+                    smoothCamera: 'スムースカメラ',
+                    dropBlock: 'ブロック落とす',
+                    hotbarSwitch: 'ホットバー切替',
+                    showAxis: '軸線表示',
+                    autoRotate: '自動回転',
+                    hideFPS: 'FPS非表示',
+                    proTips: 'プロのヒント',
+                    tip1: '<strong class="text-orange-400">Z</strong>で飛行モードに入り、<strong class="text-orange-400">Q/E</strong>で上下移動。飛行で高い建物が簡単に建てられます！',
+                    tip2: '<strong class="text-orange-400">X (NoClip)</strong>でブロックを通過できます - 洞窟の内部探索や山の中での建築に最適。',
+                    tip3: '<strong class="text-orange-400">CTRL</strong>で精密建築（半速）、<strong class="text-orange-400">SHIFT</strong>で高速移動。',
+                    tip4: '<strong class="text-orange-400">Enter</strong>でスポーン地点を設定し、<strong class="text-orange-400">R</strong>でいつでもそこにリスポーン。'
+                },
+                share: {
+                    title: '楽しみを共有：',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 リンクをコピー',
+                    copied: 'リンクがクリップボードにコピーされました！🎉'
+                },
+                game: {
+                    title: '🎮 オンラインでプレイ 🎮',
+                    loading: '不気味な冒険を読み込んでいます...',
+                    tip: '💡 上のボタンをクリックして最高のゲーム体験を！',
+                    fullscreenBtn: 'フルスクリーンモードに入る'
+                },
+                about: {
+                    title: '🧊 CubeWorldsについて',
+                    p1: '<strong class="text-orange-400">CubeWorlds</strong>は、空間推理と問題解決スキルに挑戦する革新的な3Dパズルゲームです。複雑なキューブベースの環境をナビゲートし、すべての動きが重要で、すべての角度が新しい可能性を明らかにします。',
+                    p2: 'このハロウィン版は、クラシックなゲームプレイに不気味なひねりをもたらします。影、驚き、そして頭を悩ませるパズルで満たされた神秘的なキュービックワールドに浸ってください。カジュアルプレイヤーでも、挑戦を求めるパズル愛好家でも、CubeWorldsはブラウザで無限の楽しみを提供します。',
+                    p3: '何よりも？<span class="text-purple-400 font-bold">ダウンロード、インストール、登録は不要。</span>プレイをクリックして、すぐにアクションに飛び込みましょう。CubeWorldsはデスクトップとモバイルデバイスの両方に最適化されているので、いつでもどこでも冒険を楽しめます。'
+                },
+                features: {
+                    title: '⭐ ゲームの特徴 ⭐',
+                    f1: { title: '🎨 美しい3Dグラフィックス', desc: '滑らかなアニメーションと目を引く視覚効果で、キュービックワールドを生き生きとさせる美しく作られた3D環境を体験してください。' },
+                    f2: { title: '🧩 挑戦的なパズル', desc: '戦略的思考、空間認識、創造的な問題解決スキルを必要とする、ますます複雑なパズルであなたの心をテストしてください。' },
+                    f3: { title: '🚀 ダウンロード不要', desc: 'Webブラウザですぐにプレイ！インストール不要、待ち時間なし、手間なし。ワンクリックでアクセスできる純粋なゲームの楽しさ。' },
+                    f4: { title: '📱 モバイルフレンドリー', desc: 'モバイルデバイスに完全最適化！直感的なタッチコントロールとレスポンシブデザインで、スマートフォンやタブレットでプレイできます。' },
+                    f5: { title: '🎃 ハロウィンの雰囲気', desc: '神秘的な環境、不気味な音、そしてお祭りのサプライズで、不気味なハロウィンをテーマにした体験に浸ってください。' },
+                    f6: { title: '🆓 永久無料', desc: '完全無料で無制限のゲームプレイをお楽しみください！隠れたコストなし、サブスクリプションなし、冒険を中断する広告なし。' }
+                },
+                howto: {
+                    title: '🎯 遊び方',
+                    step1: { title: 'ゲームを起動', desc: '上の「今すぐプレイ」ボタンをクリックして、ブラウザでゲームを即座に起動します。ゲームの読み込みを待ちます（通常は数秒かかります）。' },
+                    step2: { title: 'デスクトップコントロール', desc: '<strong>マウス：</strong>クリックしてドラッグしてビューを回転し、キューブと対話します。<br><strong>キーボード：</strong>矢印キーまたはWASDを使用してナビゲートします。スペースキーを押してジャンプまたは対話します。<br><strong>スクロール：</strong>ズームインとズームアウトで視点を改善します。' },
+                    step3: { title: 'モバイルコントロール', desc: '<strong>タッチ&スワイプ：</strong>画面をタップしてスワイプして移動と回転します。<br><strong>ピンチ：</strong>ピンチしてズームインとズームアウトします。<br><strong>タップ：</strong>キューブをタップして対話します。' },
+                    step4: { title: 'パズルを解いて進む', desc: 'キューブワールドをナビゲートし、空間パズルを解き、隠された道を発見します。各レベルは独自の挑戦を提示します。創造的に考え、すべての角度を探索してください！' },
+                    step5: { title: 'プロのヒント', desc: '🎯 動く前に環境を観察する時間を取ってください。<br>🔄 新しい視点のために異なる角度からパズルを見てみてください。<br>💡 行き詰まったら、一歩下がって全体のキューブ構造を再評価してください。<br>🔊 より没入感のあるハロウィン体験のために音をオンにしてください！' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - 全著作権所有',
+                    disclaimer: 'CubeWorldsは無料のオンラインゲームです。責任を持ってプレイし、不気味な冒険を楽しんでください！',
+                    privacy: 'プライバシーポリシー',
+                    terms: '利用規約',
+                    contact: 'お問い合わせ'
+                }
+            },
+            ko: {
+                nav: {
+                    play: '게임 시작',
+                    about: '게임 소개',
+                    features: '게임 특징',
+                    howto: '플레이 방법'
+                },
+                hero: {
+                    subtitle: '할로윈 에디션 - 오싹한 3D 퍼즐 어드벤처',
+                    description: '이번 할로윈 시즌, 큐브와 도전이 가득한 매혹적인 세계로 뛰어드세요. 브라우저에서 즉시 플레이 - 다운로드 불필요!',
+                    cta: '🎮 지금 플레이 - 무료입니다!'
+                },
+                controls: {
+                    mainTitle: '키보드 조작',
+                    move: '이동',
+                    jump: '점프',
+                    destroy: '블록 파괴',
+                    place: '블록 배치',
+                    inventory: '인벤토리',
+                    setSpawn: '스폰 지점 설정',
+                    respawn: '리스폰',
+                    toggleFog: '안개 전환',
+                    speed: '속도 부스트',
+                    halfSpeed: '반속도',
+                    fly: '비행',
+                    noclip: 'NoClip',
+                    thirdPerson: '3인칭',
+                    zoomScroll: '줌 스크롤',
+                    hideGUI: 'GUI 숨기기',
+                    smoothCamera: '부드러운 카메라',
+                    dropBlock: '블록 버리기',
+                    hotbarSwitch: '핫바 전환',
+                    showAxis: '축선 표시',
+                    autoRotate: '자동 회전',
+                    hideFPS: 'FPS 숨기기',
+                    proTips: '프로 팁',
+                    tip1: '<strong class="text-orange-400">Z</strong>로 비행 모드에 들어가고 <strong class="text-orange-400">Q/E</strong>로 상승/하강. 비행은 높은 건물을 짓는 데 훨씬 쉽게 만듭니다!',
+                    tip2: '<strong class="text-orange-400">X (NoClip)</strong>로 블록을 통과할 수 있습니다 - 동굴 내부 탐색이나 산 속 건축에 완벽합니다.',
+                    tip3: '<strong class="text-orange-400">CTRL</strong>로 정밀 건축(반속도), <strong class="text-orange-400">SHIFT</strong>로 빠르게 이동하세요.',
+                    tip4: '<strong class="text-orange-400">Enter</strong>로 스폰 지점을 설정하고 <strong class="text-orange-400">R</strong>로 언제든지 그곳에 리스폰하세요.'
+                },
+                share: {
+                    title: '재미 공유:',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 링크 복사',
+                    copied: '링크가 클립보드에 복사되었습니다! 🎉'
+                },
+                game: {
+                    title: '🎮 온라인으로 플레이 🎮',
+                    loading: '오싹한 모험을 로딩 중...',
+                    tip: '💡 위 버튼을 클릭하여 최고의 게임 경험을!',
+                    fullscreenBtn: '전체 화면 모드 진입'
+                },
+                about: {
+                    title: '🧊 큐브월드 소개',
+                    p1: '<strong class="text-orange-400">큐브월드</strong>는 공간 추론과 문제 해결 능력에 도전하는 혁신적인 3D 퍼즐 게임입니다. 복잡한 큐브 기반 환경을 탐색하며 모든 움직임이 중요하고 모든 각도가 새로운 가능성을 드러냅니다.',
+                    p2: '이 할로윈 에디션은 클래식 게임플레이에 오싹한 반전을 가져옵니다. 그림자, 놀라움, 그리고 머리를 쥐어짜는 퍼즐로 가득한 신비로운 입방체 세계에 몰입하세요. 엔터테인먼트를 찾는 캐주얼 플레이어든, 도전을 추구하는 퍼즐 애호가든, 큐브월드는 브라우저에서 무한한 재미를 제공합니다.',
+                    p3: '무엇보다도? <span class="text-purple-400 font-bold">다운로드, 설치, 등록 불필요.</span> 플레이를 클릭하고 바로 액션에 뛰어드세요. 큐브월드는 데스크톱과 모바일 장치 모두에 최적화되어 있어 언제 어디서나 모험을 즐길 수 있습니다.'
+                },
+                features: {
+                    title: '⭐ 게임 특징 ⭐',
+                    f1: { title: '🎨 멋진 3D 그래픽', desc: '부드러운 애니메이션과 눈길을 끄는 시각 효과로 입방체 세계를 생생하게 만드는 아름답게 제작된 3D 환경을 경험하세요.' },
+                    f2: { title: '🧩 도전적인 퍼즐', desc: '전략적 사고, 공간 인식, 창의적인 문제 해결 능력이 필요한 점점 더 복잡한 퍼즐로 마음을 테스트하세요.' },
+                    f3: { title: '🚀 다운로드 불필요', desc: '웹 브라우저에서 즉시 플레이하세요! 설치 없음, 대기 없음, 번거로움 없음. 한 번의 클릭으로 접근할 수 있는 순수한 게임 재미.' },
+                    f4: { title: '📱 모바일 친화적', desc: '모바일 장치에 완전히 최적화되었습니다! 직관적인 터치 컨트롤과 반응형 디자인으로 휴대폰이나 태블릿에서 플레이하세요.' },
+                    f5: { title: '🎃 할로윈 분위기', desc: '신비로운 환경, 으스스한 소리, 축제 서프라이즈로 오싹한 할로윈 테마 경험에 몰입하세요.' },
+                    f6: { title: '🆓 영원히 무료', desc: '완전히 무료로 무제한 게임플레이를 즐기세요! 숨겨진 비용 없음, 구독 없음, 모험을 방해하는 광고 없음.' }
+                },
+                howto: {
+                    title: '🎯 플레이 방법',
+                    step1: { title: '게임 시작', desc: '위의 "지금 플레이" 버튼을 클릭하여 브라우저에서 게임을 즉시 시작하세요. 게임이 로드될 때까지 기다립니다(보통 몇 초 걸립니다).' },
+                    step2: { title: '데스크톱 컨트롤', desc: '<strong>마우스:</strong> 클릭하고 드래그하여 뷰를 회전하고 큐브와 상호작용합니다.<br><strong>키보드:</strong> 화살표 키 또는 WASD를 사용하여 탐색합니다. 스페이스 키를 눌러 점프하거나 상호작용합니다.<br><strong>스크롤:</strong> 더 나은 관점을 위해 확대 및 축소합니다.' },
+                    step3: { title: '모바일 컨트롤', desc: '<strong>터치 & 스와이프:</strong> 화면을 탭하고 스와이프하여 이동하고 회전합니다.<br><strong>핀치:</strong> 핀치하여 확대 및 축소합니다.<br><strong>탭:</strong> 큐브를 탭하여 상호작용합니다.' },
+                    step4: { title: '퍼즐 해결 및 진행', desc: '큐브 세계를 탐색하고, 공간 퍼즐을 해결하고, 숨겨진 경로를 발견하세요. 각 레벨은 고유한 도전을 제시합니다. 창의적으로 생각하고 모든 각도를 탐색하세요!' },
+                    step5: { title: '프로 팁', desc: '🎯 움직이기 전에 환경을 관찰할 시간을 가지세요.<br>🔄 새로운 관점을 위해 다른 각도에서 퍼즐을 보세요.<br>💡 막혔다면 뒤로 물러나 전체 큐브 구조를 재평가하세요.<br>🔊 더 몰입감 있는 할로윈 경험을 위해 사운드를 켜세요!' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - 모든 권리 보유',
+                    disclaimer: '큐브월드는 무료 온라인 게임입니다. 책임감 있게 플레이하고 오싹한 모험을 즐기세요!',
+                    privacy: '개인정보 보호정책',
+                    terms: '서비스 약관',
+                    contact: '문의하기'
+                }
+            },
+            de: {
+                nav: {
+                    play: 'Spielen',
+                    about: 'Über',
+                    features: 'Funktionen',
+                    howto: 'Anleitung'
+                },
+                hero: {
+                    subtitle: 'Halloween-Edition - Gruseliges 3D-Puzzle-Abenteuer',
+                    description: 'Tauchen Sie in dieser Halloween-Saison in eine faszinierende Welt voller Würfel und Herausforderungen ein. Spielen Sie sofort in Ihrem Browser - kein Download erforderlich!',
+                    cta: '🎮 Jetzt spielen - Kostenlos!'
+                },
+                controls: {
+                    mainTitle: 'Tastatursteuerung',
+                    move: 'Bewegen',
+                    jump: 'Springen',
+                    destroy: 'Block zerstören',
+                    place: 'Block platzieren',
+                    inventory: 'Inventar',
+                    setSpawn: 'Spawn setzen',
+                    respawn: 'Wiederbeleben',
+                    toggleFog: 'Nebel umschalten',
+                    speed: 'Geschwindigkeitsschub',
+                    halfSpeed: 'Halbe Geschwindigkeit',
+                    fly: 'Fliegen',
+                    noclip: 'NoClip',
+                    thirdPerson: 'Dritte Person',
+                    zoomScroll: 'Zoom-Scrollen',
+                    hideGUI: 'GUI ausblenden',
+                    smoothCamera: 'Sanfte Kamera',
+                    dropBlock: 'Block fallen lassen',
+                    hotbarSwitch: 'Hotbar wechseln',
+                    showAxis: 'Achsenlinien anzeigen',
+                    autoRotate: 'Auto-Rotation',
+                    hideFPS: 'FPS ausblenden',
+                    proTips: 'Profi-Tipps',
+                    tip1: 'Drücken Sie <strong class="text-orange-400">Z</strong> zum Fliegen und <strong class="text-orange-400">Q/E</strong> zum Hoch/Runter. Fliegen macht das Bauen hoher Strukturen viel einfacher!',
+                    tip2: 'Verwenden Sie <strong class="text-orange-400">X (NoClip)</strong>, um durch Blöcke zu gehen - perfekt zum Erkunden von Höhleninnenräumen oder zum Bauen in Bergen.',
+                    tip3: 'Halten Sie <strong class="text-orange-400">CTRL</strong> für präzises Bauen (halbe Geschwindigkeit) oder <strong class="text-orange-400">SHIFT</strong> für schnelles Vorankommen.',
+                    tip4: 'Drücken Sie <strong class="text-orange-400">Enter</strong>, um Ihren Spawn-Punkt zu setzen, und <strong class="text-orange-400">R</strong>, um jederzeit dort zu respawnen.'
+                },
+                share: {
+                    title: 'Teile den Spaß:',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 Link kopieren',
+                    copied: 'Link in Zwischenablage kopiert! 🎉'
+                },
+                game: {
+                    title: '🎮 Online spielen 🎮',
+                    loading: 'Lade dein gruseliges Abenteuer...',
+                    tip: '💡 Klicken Sie auf die Schaltfläche oben für das beste Spielerlebnis!',
+                    fullscreenBtn: 'Vollbildmodus aktivieren'
+                },
+                about: {
+                    title: '🧊 Über CubeWorlds',
+                    p1: '<strong class="text-orange-400">CubeWorlds</strong> ist ein innovatives 3D-Puzzle-Spiel, das Ihr räumliches Denken und Ihre Problemlösungsfähigkeiten herausfordert. Navigieren Sie durch komplexe würfelbasierte Umgebungen, in denen jeder Zug zählt und jeder Winkel neue Möglichkeiten offenbart.',
+                    p2: 'Diese Halloween-Edition bringt eine gruselige Wendung ins klassische Gameplay. Tauchen Sie ein in mysteriöse kubische Welten voller Schatten, Überraschungen und knifflige Rätsel. Ob Sie ein Gelegenheitsspieler sind, der Unterhaltung sucht, oder ein Puzzle-Enthusiast, der Herausforderungen sucht, CubeWorlds bietet endlosen Spaß direkt in Ihrem Browser.',
+                    p3: 'Das Beste von allem? <span class="text-purple-400 font-bold">Kein Download, keine Installation, keine Registrierung erforderlich.</span> Klicken Sie einfach auf Spielen und tauchen Sie direkt in die Action ein. CubeWorlds ist für Desktop- und Mobilgeräte optimiert, sodass Sie das Abenteuer überall und jederzeit genießen können.'
+                },
+                features: {
+                    title: '⭐ Spielfunktionen ⭐',
+                    f1: { title: '🎨 Atemberaubende 3D-Grafik', desc: 'Erleben Sie wunderschön gestaltete 3D-Umgebungen mit flüssigen Animationen und auffälligen visuellen Effekten, die die kubischen Welten zum Leben erwecken.' },
+                    f2: { title: '🧩 Herausfordernde Rätsel', desc: 'Testen Sie Ihren Verstand mit zunehmend komplexen Rätseln, die strategisches Denken, räumliches Bewusstsein und kreative Problemlösungsfähigkeiten erfordern.' },
+                    f3: { title: '🚀 Kein Download erforderlich', desc: 'Spielen Sie sofort in Ihrem Webbrowser! Keine Installation, kein Warten, kein Ärger. Nur purer Spielspaß mit einem einzigen Klick zugänglich.' },
+                    f4: { title: '📱 Mobilfreundlich', desc: 'Vollständig für Mobilgeräte optimiert! Spielen Sie auf Ihrem Telefon oder Tablet mit intuitiven Touch-Steuerelementen und responsivem Design.' },
+                    f5: { title: '🎃 Halloween-Atmosphäre', desc: 'Tauchen Sie ein in ein gruseliges Halloween-Thema-Erlebnis mit mysteriösen Umgebungen, unheimlichen Klängen und festlichen Überraschungen.' },
+                    f6: { title: '🆓 100% Kostenlos für immer', desc: 'Genießen Sie unbegrenztes Gameplay absolut kostenlos! Keine versteckten Kosten, keine Abonnements, keine Anzeigen, die Ihr Abenteuer unterbrechen.' }
+                },
+                howto: {
+                    title: '🎯 Anleitung',
+                    step1: { title: 'Spiel starten', desc: 'Klicken Sie auf die Schaltfläche "Jetzt spielen" oben, um das Spiel sofort in Ihrem Browser zu starten. Warten Sie, bis das Spiel geladen ist (dauert normalerweise nur wenige Sekunden).' },
+                    step2: { title: 'Desktop-Steuerung', desc: '<strong>Maus:</strong> Klicken und ziehen Sie, um die Ansicht zu drehen und mit Würfeln zu interagieren.<br><strong>Tastatur:</strong> Verwenden Sie Pfeiltasten oder WASD zum Navigieren. Drücken Sie die Leertaste zum Springen oder Interagieren.<br><strong>Scrollen:</strong> Zoomen Sie hinein und heraus für eine bessere Perspektive.' },
+                    step3: { title: 'Mobile Steuerung', desc: '<strong>Berühren & Wischen:</strong> Tippen und wischen Sie auf dem Bildschirm, um sich zu bewegen und zu drehen.<br><strong>Kneifen:</strong> Kneifen Sie zum Vergrößern und Verkleinern.<br><strong>Tippen:</strong> Tippen Sie auf Würfel, um mit ihnen zu interagieren.' },
+                    step4: { title: 'Rätsel lösen & Fortschritt', desc: 'Navigieren Sie durch die Würfelwelten, lösen Sie räumliche Rätsel und entdecken Sie versteckte Pfade. Jedes Level bietet einzigartige Herausforderungen. Denken Sie kreativ und erkunden Sie jeden Winkel!' },
+                    step5: { title: 'Profi-Tipps', desc: '🎯 Nehmen Sie sich Zeit, die Umgebung zu beobachten, bevor Sie Züge machen.<br>🔄 Versuchen Sie, Rätsel aus verschiedenen Winkeln zu betrachten, um neue Perspektiven zu erhalten.<br>💡 Wenn Sie feststecken, treten Sie zurück und bewerten Sie die gesamte Würfelstruktur neu.<br>🔊 Schalten Sie den Ton für ein immersiveres Halloween-Erlebnis ein!' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - Alle Rechte vorbehalten',
+                    disclaimer: 'CubeWorlds ist ein kostenloses Online-Spiel. Spielen Sie verantwortungsbewusst und genießen Sie das gruselige Abenteuer!',
+                    privacy: 'Datenschutz',
+                    terms: 'Nutzungsbedingungen',
+                    contact: 'Kontakt'
+                }
+            },
+            es: {
+                nav: {
+                    play: 'Jugar',
+                    about: 'Acerca de',
+                    features: 'Características',
+                    howto: 'Cómo jugar'
+                },
+                hero: {
+                    subtitle: 'Edición de Halloween - Aventura de rompecabezas 3D espeluznante',
+                    description: '¡Sumérgete en un fascinante mundo de cubos y desafíos en esta temporada de Halloween. Juega instantáneamente en tu navegador - no se requiere descarga!',
+                    cta: '🎮 ¡Jugar ahora - Es gratis!'
+                },
+                controls: {
+                    mainTitle: 'Controles de teclado',
+                    move: 'Mover',
+                    jump: 'Saltar',
+                    destroy: 'Destruir bloque',
+                    place: 'Colocar bloque',
+                    inventory: 'Inventario',
+                    setSpawn: 'Establecer reaparición',
+                    respawn: 'Reaparecer',
+                    toggleFog: 'Alternar niebla',
+                    speed: 'Impulso de velocidad',
+                    halfSpeed: 'Media velocidad',
+                    fly: 'Volar',
+                    noclip: 'NoClip',
+                    thirdPerson: 'Tercera persona',
+                    zoomScroll: 'Desplazamiento de zoom',
+                    hideGUI: 'Ocultar interfaz',
+                    smoothCamera: 'Cámara suave',
+                    dropBlock: 'Soltar bloque',
+                    hotbarSwitch: 'Cambiar barra rápida',
+                    showAxis: 'Mostrar líneas de eje',
+                    autoRotate: 'Auto-rotar',
+                    hideFPS: 'Ocultar FPS',
+                    proTips: 'Consejos profesionales',
+                    tip1: 'Presiona <strong class="text-orange-400">Z</strong> para volar y <strong class="text-orange-400">Q/E</strong> para subir/bajar. ¡Volar hace que construir estructuras altas sea mucho más fácil!',
+                    tip2: 'Usa <strong class="text-orange-400">X (NoClip)</strong> para pasar a través de bloques - perfecto para explorar interiores de cuevas o construir dentro de montañas.',
+                    tip3: 'Mantén <strong class="text-orange-400">CTRL</strong> para construcción de precisión (media velocidad), o <strong class="text-orange-400">SHIFT</strong> para cubrir terreno rápidamente.',
+                    tip4: 'Presiona <strong class="text-orange-400">Enter</strong> para establecer tu punto de reaparición, luego usa <strong class="text-orange-400">R</strong> para reaparecer allí en cualquier momento.'
+                },
+                share: {
+                    title: 'Comparte la diversión:',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 Copiar enlace',
+                    copied: '¡Enlace copiado al portapapeles! 🎉'
+                },
+                game: {
+                    title: '🎮 Juega en línea ahora 🎮',
+                    loading: 'Cargando tu aventura espeluznante...',
+                    tip: '💡 ¡Haz clic en el botón de arriba para la mejor experiencia de juego!',
+                    fullscreenBtn: 'Activar modo pantalla completa'
+                },
+                about: {
+                    title: '🧊 Acerca de CubeWorlds',
+                    p1: '<strong class="text-orange-400">CubeWorlds</strong> es un innovador juego de rompecabezas 3D que desafía tu razonamiento espacial y habilidades para resolver problemas. Navega a través de intrincados entornos basados en cubos donde cada movimiento cuenta y cada ángulo revela nuevas posibilidades.',
+                    p2: 'Esta edición de Halloween trae un giro espeluznante al juego clásico. Sumérgete en mundos cúbicos misteriosos llenos de sombras, sorpresas y rompecabezas alucinantes. Ya seas un jugador casual que busca entretenimiento o un entusiasta de los rompecabezas que busca un desafío, CubeWorlds ofrece diversión infinita directamente en tu navegador.',
+                    p3: '¿Lo mejor de todo? <span class="text-purple-400 font-bold">Sin descarga, sin instalación, sin registro requerido.</span> Solo haz clic en jugar y sumérgete directamente en la acción. CubeWorlds está optimizado para dispositivos de escritorio y móviles, por lo que puedes disfrutar de la aventura en cualquier lugar y en cualquier momento.'
+                },
+                features: {
+                    title: '⭐ Características del juego ⭐',
+                    f1: { title: '🎨 Gráficos 3D impresionantes', desc: 'Experimenta entornos 3D bellamente elaborados con animaciones suaves y efectos visuales llamativos que dan vida a los mundos cúbicos.' },
+                    f2: { title: '🧩 Rompecabezas desafiantes', desc: 'Pon a prueba tu mente con rompecabezas cada vez más complejos que requieren pensamiento estratégico, conciencia espacial y habilidades creativas para resolver problemas.' },
+                    f3: { title: '🚀 No se requiere descarga', desc: '¡Juega instantáneamente en tu navegador web! Sin instalación, sin esperas, sin complicaciones. Solo diversión de juego pura accesible con un solo clic.' },
+                    f4: { title: '📱 Compatible con móviles', desc: '¡Totalmente optimizado para dispositivos móviles! Juega en tu teléfono o tableta con controles táctiles intuitivos y diseño receptivo.' },
+                    f5: { title: '🎃 Atmósfera de Halloween', desc: 'Sumérgete en una experiencia temática de Halloween espeluznante con entornos misteriosos, sonidos inquietantes y sorpresas festivas.' },
+                    f6: { title: '🆓 100% Gratis para siempre', desc: '¡Disfruta de un juego ilimitado absolutamente gratis! Sin costos ocultos, sin suscripciones, sin anuncios que interrumpan tu aventura.' }
+                },
+                howto: {
+                    title: '🎯 Cómo jugar',
+                    step1: { title: 'Iniciar el juego', desc: 'Haz clic en el botón "Jugar ahora" de arriba para iniciar el juego instantáneamente en tu navegador. Espera a que se cargue el juego (generalmente toma solo unos segundos).' },
+                    step2: { title: 'Controles de escritorio', desc: '<strong>Ratón:</strong> Haz clic y arrastra para rotar la vista e interactuar con los cubos.<br><strong>Teclado:</strong> Usa las teclas de flecha o WASD para navegar. Presiona Espacio para saltar o interactuar.<br><strong>Desplazamiento:</strong> Acerca y aleja para obtener una mejor perspectiva.' },
+                    step3: { title: 'Controles móviles', desc: '<strong>Tocar y deslizar:</strong> Toca y desliza en la pantalla para moverte y rotar.<br><strong>Pellizcar:</strong> Pellizca para acercar y alejar.<br><strong>Tocar:</strong> Toca los cubos para interactuar con ellos.' },
+                    step4: { title: 'Resolver rompecabezas y progresar', desc: 'Navega por los mundos de cubos, resuelve rompecabezas espaciales y descubre caminos ocultos. Cada nivel presenta desafíos únicos. ¡Piensa creativamente y explora cada ángulo!' },
+                    step5: { title: 'Consejos profesionales', desc: '🎯 Tómate tu tiempo para observar el entorno antes de hacer movimientos.<br>🔄 Intenta ver los rompecabezas desde diferentes ángulos para obtener nuevas perspectivas.<br>💡 Si te atascas, retrocede y reevalúa toda la estructura del cubo.<br>🔊 ¡Activa el sonido para una experiencia de Halloween más inmersiva!' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - Todos los derechos reservados',
+                    disclaimer: 'CubeWorlds es un juego en línea gratuito. ¡Juega responsablemente y disfruta de la aventura espeluznante!',
+                    privacy: 'Política de privacidad',
+                    terms: 'Términos de servicio',
+                    contact: 'Contacto'
+                }
+            },
+            hi: {
+                nav: {
+                    play: 'खेलें',
+                    about: 'के बारे में',
+                    features: 'विशेषताएं',
+                    howto: 'कैसे खेलें'
+                },
+                hero: {
+                    subtitle: 'हैलोवीन संस्करण - डरावना 3D पहेली साहसिक',
+                    description: 'इस हैलोवीन सीजन में क्यूब्स और चुनौतियों की मनमोहक दुनिया में गोता लगाएँ। अपने ब्राउज़र में तुरंत खेलें - डाउनलोड की आवश्यकता नहीं!',
+                    cta: '🎮 अभी खेलें - यह मुफ़्त है!'
+                },
+                controls: {
+                    mainTitle: 'कीबोर्ड नियंत्रण',
+                    move: 'चलें',
+                    jump: 'कूदें',
+                    destroy: 'ब्लॉक नष्ट करें',
+                    place: 'ब्लॉक रखें',
+                    inventory: 'इन्वेंटरी',
+                    setSpawn: 'स्पॉन सेट करें',
+                    respawn: 'पुनर्जन्म',
+                    toggleFog: 'कोहरा टॉगल करें',
+                    speed: 'गति बढ़ाएँ',
+                    halfSpeed: 'आधी गति',
+                    fly: 'उड़ें',
+                    noclip: 'NoClip',
+                    thirdPerson: 'तीसरा व्यक्ति',
+                    zoomScroll: 'ज़ूम स्क्रॉल',
+                    hideGUI: 'GUI छिपाएँ',
+                    smoothCamera: 'स्मूथ कैमरा',
+                    dropBlock: 'ब्लॉक गिराएँ',
+                    hotbarSwitch: 'हॉटबार स्विच',
+                    showAxis: 'अक्ष रेखाएँ दिखाएँ',
+                    autoRotate: 'ऑटो-रोटेट',
+                    hideFPS: 'FPS छिपाएँ',
+                    proTips: 'प्रो टिप्स',
+                    tip1: '<strong class="text-orange-400">Z</strong> दबाकर उड़ें और <strong class="text-orange-400">Q/E</strong> से ऊपर/नीचे जाएँ। उड़ान ऊँची इमारतें बनाना बहुत आसान बनाती है!',
+                    tip2: '<strong class="text-orange-400">X (NoClip)</strong> से ब्लॉकों के पार जाएँ - गुफा के अंदर खोज या पहाड़ों के अंदर निर्माण के लिए बिल्कुल सही।',
+                    tip3: 'सटीक निर्माण (आधी गति) के लिए <strong class="text-orange-400">CTRL</strong> दबाएँ, या तेजी से आगे बढ़ने के लिए <strong class="text-orange-400">SHIFT</strong>।',
+                    tip4: 'अपना स्पॉन पॉइंट सेट करने के लिए <strong class="text-orange-400">Enter</strong> दबाएँ, फिर कभी भी वहाँ पुनर्जन्म के लिए <strong class="text-orange-400">R</strong> का उपयोग करें।'
+                },
+                share: {
+                    title: 'मज़ा साझा करें:',
+                    facebook: '📘 Facebook',
+                    twitter: '🐦 Twitter',
+                    whatsapp: '💬 WhatsApp',
+                    copy: '🔗 लिंक कॉपी करें',
+                    copied: 'लिंक क्लिपबोर्ड पर कॉपी हो गया! 🎉'
+                },
+                game: {
+                    title: '🎮 अभी ऑनलाइन खेलें 🎮',
+                    loading: 'आपका डरावना साहसिक लोड हो रहा है...',
+                    tip: '💡 सर्वोत्तम गेमिंग अनुभव के लिए ऊपर दिए गए बटन पर क्लिक करें!',
+                    fullscreenBtn: 'फुलस्क्रीन मोड में प्रवेश करें'
+                },
+                about: {
+                    title: '🧊 CubeWorlds के बारे में',
+                    p1: '<strong class="text-orange-400">CubeWorlds</strong> एक नवीन 3D पहेली गेम है जो आपके स्थानिक तर्क और समस्या-समाधान कौशल को चुनौती देता है। जटिल क्यूब-आधारित वातावरण के माध्यम से नेविगेट करें जहां हर कदम मायने रखता है और हर कोण नई संभावनाओं को प्रकट करता है।',
+                    p2: 'यह हैलोवीन संस्करण क्लासिक गेमप्ले में एक डरावना मोड़ लाता है। रहस्यमय क्यूबिक दुनिया में डूब जाएं जो छाया, आश्चर्य और दिमाग को झकझोर देने वाली पहेलियों से भरी है। चाहे आप मनोरंजन की तलाश में एक आकस्मिक खिलाड़ी हों या चुनौती की तलाश में एक पहेली उत्साही, CubeWorlds आपके ब्राउज़र में अंतहीन मज़ा प्रदान करता है।',
+                    p3: 'सबसे अच्छी बात? <span class="text-purple-400 font-bold">कोई डाउनलोड नहीं, कोई स्थापना नहीं, कोई पंजीकरण की आवश्यकता नहीं।</span> बस खेलें पर क्लिक करें और सीधे एक्शन में कूद जाएं। CubeWorlds डेस्कटॉप और मोबाइल दोनों उपकरणों के लिए अनुकूलित है, इसलिए आप कहीं भी, कभी भी साहसिक का आनंद ले सकते हैं।'
+                },
+                features: {
+                    title: '⭐ गेम विशेषताएं ⭐',
+                    f1: { title: '🎨 शानदार 3D ग्राफिक्स', desc: 'सुंदर ढंग से तैयार किए गए 3D वातावरण का अनुभव करें जो चिकने एनिमेशन और आकर्षक दृश्य प्रभावों के साथ क्यूबिक दुनिया को जीवंत बनाता है।' },
+                    f2: { title: '🧩 चुनौतीपूर्ण पहेलियाँ', desc: 'अपने दिमाग को बढ़ती जटिल पहेलियों से परखें जिनमें रणनीतिक सोच, स्थानिक जागरूकता और रचनात्मक समस्या-समाधान कौशल की आवश्यकता होती है।' },
+                    f3: { title: '🚀 डाउनलोड की आवश्यकता नहीं', desc: 'अपने वेब ब्राउज़र में तुरंत खेलें! कोई स्थापना नहीं, कोई प्रतीक्षा नहीं, कोई परेशानी नहीं। एक क्लिक से सुलभ शुद्ध गेमिंग मज़ा।' },
+                    f4: { title: '📱 मोबाइल के अनुकूल', desc: 'मोबाइल उपकरणों के लिए पूरी तरह से अनुकूलित! सहज स्पर्श नियंत्रण और उत्तरदायी डिज़ाइन के साथ अपने फोन या टैबलेट पर खेलें।' },
+                    f5: { title: '🎃 हैलोवीन वातावरण', desc: 'रहस्यमय वातावरण, भयानक ध्वनियों और उत्सव आश्चर्यों के साथ एक डरावने हैलोवीन-थीम्ड अनुभव में डूब जाएं।' },
+                    f6: { title: '🆓 हमेशा के लिए 100% मुफ़्त', desc: 'बिल्कुल मुफ्त में असीमित गेमप्ले का आनंद लें! कोई छिपी हुई लागत नहीं, कोई सदस्यता नहीं, आपके साहसिक को बाधित करने वाले कोई विज्ञापन नहीं।' }
+                },
+                howto: {
+                    title: '🎯 कैसे खेलें',
+                    step1: { title: 'गेम लॉन्च करें', desc: 'अपने ब्राउज़र में गेम को तुरंत शुरू करने के लिए ऊपर "अभी खेलें" बटन पर क्लिक करें। गेम लोड होने की प्रतीक्षा करें (आमतौर पर कुछ सेकंड लगते हैं)।' },
+                    step2: { title: 'डेस्कटॉप नियंत्रण', desc: '<strong>माउस:</strong> दृश्य को घुमाने और क्यूब्स के साथ इंटरैक्ट करने के लिए क्लिक करें और खींचें।<br><strong>कीबोर्ड:</strong> नेविगेट करने के लिए तीर कुंजियों या WASD का उपयोग करें। कूदने या इंटरैक्ट करने के लिए स्पेस दबाएं।<br><strong>स्क्रॉल:</strong> बेहतर परिप्रेक्ष्य के लिए ज़ूम इन और आउट करें।' },
+                    step3: { title: 'मोबाइल नियंत्रण', desc: '<strong>स्पर्श और स्वाइप:</strong> स्थानांतरित करने और घुमाने के लिए स्क्रीन पर टैप करें और स्वाइप करें।<br><strong>पिंच:</strong> ज़ूम इन और आउट करने के लिए पिंच करें।<br><strong>टैप:</strong> उनके साथ इंटरैक्ट करने के लिए क्यूब्स पर टैप करें।' },
+                    step4: { title: 'पहेलियाँ हल करें और प्रगति करें', desc: 'क्यूब दुनिया के माध्यम से नेविगेट करें, स्थानिक पहेलियों को हल करें, और छिपे हुए रास्तों की खोज करें। प्रत्येक स्तर अद्वितीय चुनौतियाँ प्रस्तुत करता है। रचनात्मक रूप से सोचें और हर कोण का अन्वेषण करें!' },
+                    step5: { title: 'प्रो सुझाव', desc: '🎯 कदम उठाने से पहले वातावरण का निरीक्षण करने के लिए समय लें।<br>🔄 नए दृष्टिकोण के लिए विभिन्न कोणों से पहेलियों को देखने का प्रयास करें।<br>💡 अगर फंस गए हैं, तो पीछे हटें और पूरी क्यूब संरचना का पुनर्मूल्यांकन करें।<br>🔊 अधिक इमर्सिव हैलोवीन अनुभव के लिए ध्वनि चालू करें!' }
+                },
+                footer: {
+                    copyright: '© 2025 CubeWorld.online - सर्वाधिकार सुरक्षित',
+                    disclaimer: 'CubeWorlds एक मुफ़्त ऑनलाइन गेम है। जिम्मेदारी से खेलें और डरावने साहसिक का आनंद लें!',
+                    privacy: 'गोपनीयता नीति',
+                    terms: 'सेवा की शर्तें',
+                    contact: 'संपर्क करें'
+                }
+            }
+        };
+        
+        // Language configuration
+        const langConfig = {
+            en: { flag: '🇬🇧', flagCode: 'gb', code: 'EN', name: 'English' },
+            zh: { flag: '🇨🇳', flagCode: 'cn', code: 'ZH', name: '简体中文' },
+            ja: { flag: '🇯🇵', flagCode: 'jp', code: 'JA', name: '日本語' },
+            ko: { flag: '🇰🇷', flagCode: 'kr', code: 'KO', name: '한국어' },
+            de: { flag: '🇩🇪', flagCode: 'de', code: 'DE', name: 'Deutsch' },
+            es: { flag: '🇪🇸', flagCode: 'es', code: 'ES', name: 'Español' },
+            hi: { flag: '🇮🇳', flagCode: 'in', code: 'HI', name: 'हिन्दी' }
+        };
+        
+        let currentLang = 'en';
+        
+        // Initialize language from localStorage or browser
+        function initLanguage() {
+            const savedLang = localStorage.getItem('cubeworld_lang');
+            const browserLang = navigator.language.substring(0, 2);
+            
+            if (savedLang && translations[savedLang]) {
+                currentLang = savedLang;
+            } else if (translations[browserLang]) {
+                currentLang = browserLang;
+            }
+            
+            applyLanguage(currentLang);
+        }
+        
+        // Apply language to page
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            const config = langConfig[lang];
+            
+            // Update language toggle button flag icon
+            const currentFlagEl = document.getElementById('current-flag');
+            currentFlagEl.className = `fi fi-${config.flagCode} flag-icon-large`;
+            
+            // Update navigation
+            document.querySelectorAll('[data-i18n-nav]').forEach(el => {
+                const key = el.getAttribute('data-i18n-nav');
+                if (t.nav[key]) el.textContent = t.nav[key];
+            });
+            
+            // Update content with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const keys = key.split('.');
+                let value = t;
+                
+                for (const k of keys) {
+                    value = value[k];
+                    if (!value) break;
+                }
+                
+                if (value) {
+                    if (el.tagName === 'A' || el.tagName === 'BUTTON') {
+                        el.textContent = value;
+                    } else {
+                        el.innerHTML = value;
+                    }
+                }
+            });
+            
+            // Update sections manually (for complex HTML)
+            updateSections(t);
+            
+            // Save to localStorage
+            localStorage.setItem('cubeworld_lang', lang);
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+        }
+        
+        // Update complex sections
+        function updateSections(t) {
+            // Share bar
+            const shareContainer = document.querySelector('.py-4.px-4.sticky');
+            if (shareContainer) {
+                shareContainer.innerHTML = `
+                    <div class="container mx-auto flex justify-center items-center gap-4 flex-wrap">
+                        <span class="text-sm text-gray-300">${t.share.title}</span>
+                        <button onclick="shareToFacebook()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition text-sm font-medium">
+                            ${t.share.facebook}
+                        </button>
+                        <button onclick="shareToTwitter()" class="px-4 py-2 bg-sky-500 hover:bg-sky-600 rounded-lg transition text-sm font-medium">
+                            ${t.share.twitter}
+                        </button>
+                        <button onclick="shareToWhatsApp()" class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg transition text-sm font-medium">
+                            ${t.share.whatsapp}
+                        </button>
+                        <button onclick="copyLink()" class="px-4 py-2 purple-btn rounded-lg transition text-sm font-medium">
+                            ${t.share.copy}
+                        </button>
+                    </div>
+                `;
+            }
+            
+            // Game section
+            const gameTitle = document.querySelector('#play-now h2');
+            if (gameTitle) gameTitle.innerHTML = t.game.title;
+            
+            const gameLoading = document.querySelector('#game-loading p');
+            if (gameLoading) gameLoading.textContent = t.game.loading;
+            
+            const gameTip = document.querySelector('#play-now .text-sm.text-gray-400 p');
+            if (gameTip) gameTip.textContent = t.game.tip;
+            
+            // About section
+            const aboutSection = document.querySelector('#about .glass-card');
+            if (aboutSection) {
+                aboutSection.innerHTML = `
+                    <h2 class="text-4xl font-bold mb-6 flex items-center gap-3">
+                        <span>${t.about.title.substring(0, 2)}</span>
+                        <span>${t.about.title.substring(3)}</span>
+                    </h2>
+                    <div class="space-y-4 text-lg text-gray-300 leading-relaxed">
+                        <p>${t.about.p1}</p>
+                        <p>${t.about.p2}</p>
+                        <p>${t.about.p3}</p>
+                    </div>
+                `;
+            }
+            
+            // Features section
+            const featuresTitle = document.querySelector('#features h2');
+            if (featuresTitle) featuresTitle.innerHTML = t.features.title;
+            
+            const featureCards = document.querySelectorAll('#features .glass-card');
+            const featureKeys = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6'];
+            featureCards.forEach((card, i) => {
+                const f = t.features[featureKeys[i]];
+                if (f) {
+                    const titleEl = card.querySelector('h3');
+                    const descEl = card.querySelector('p');
+                    if (titleEl) titleEl.textContent = f.title;
+                    if (descEl) descEl.textContent = f.desc;
+                }
+            });
+            
+            // How to Play section
+            const howtoSection = document.querySelector('#how-to-play .glass-card');
+            if (howtoSection) {
+                howtoSection.innerHTML = `
+                    <h2 class="text-4xl font-bold mb-8 flex items-center gap-3">
+                        <span>${t.howto.title.substring(0, 2)}</span>
+                        <span>${t.howto.title.substring(3)}</span>
+                    </h2>
+                    <div class="space-y-6">
+                        ${['step1', 'step2', 'step3', 'step4', 'step5'].map((step, i) => {
+                            const s = t.howto[step];
+                            const colors = ['orange', 'purple', 'orange', 'purple', 'orange'];
+                            const color = colors[i];
+                            return `
+                                <div class="flex gap-4 items-start">
+                                    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-gradient-to-br from-${color}-500 to-${color}-600 flex items-center justify-center text-xl font-bold">
+                                        ${i+1}
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold mb-2 text-${color}-400">${s.title}</h3>
+                                        <p class="text-gray-300">${s.desc}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+            
+            // Footer
+            const footer = document.querySelector('footer .container');
+            if (footer) {
+                footer.innerHTML = `
+                    <div class="mb-6 text-4xl">
+                        🎃 👻 🕷️
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        ${t.footer.copyright}
+                    </p>
+                    <p class="text-sm text-gray-500 mb-6">
+                        ${t.footer.disclaimer}
+                    </p>
+                    <div class="flex justify-center gap-6 text-sm">
+                        <a href="#" class="text-purple-400 hover:text-purple-300 transition">${t.footer.privacy}</a>
+                        <a href="#" class="text-purple-400 hover:text-purple-300 transition">${t.footer.terms}</a>
+                        <a href="#" class="text-purple-400 hover:text-purple-300 transition">${t.footer.contact}</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Language menu toggle
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('lang-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const toggle = document.getElementById('lang-toggle');
+            const menu = document.getElementById('lang-menu');
+            if (!toggle.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+        
+        // Language selection
+        document.querySelectorAll('.lang-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lang = btn.getAttribute('data-lang');
+                applyLanguage(lang);
+                document.getElementById('lang-menu').classList.add('hidden');
+            });
+        });
+        
+        // Initialize language on page load
+        initLanguage();
+        
+        // ========================================
+        // Fullscreen Functionality
+        // ========================================
+        
+        document.getElementById('fullscreen-btn').addEventListener('click', () => {
+            const gameContainer = document.getElementById('game-container');
+            const iframe = document.getElementById('game-frame');
+            
+            if (gameContainer && iframe) {
+                // Try to make the iframe fullscreen
+                if (iframe.requestFullscreen) {
+                    iframe.requestFullscreen();
+                } else if (iframe.webkitRequestFullscreen) { // Safari
+                    iframe.webkitRequestFullscreen();
+                } else if (iframe.msRequestFullscreen) { // IE11
+                    iframe.msRequestFullscreen();
+                } else if (iframe.mozRequestFullScreen) { // Firefox
+                    iframe.mozRequestFullScreen();
+                }
+            }
+        });
+    </script>
+    <script>
+        // Social Share Functions
+        function shareToFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(
+                `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+                'facebook-share',
+                'width=600,height=400'
+            );
+        }
+
+        function shareToTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Check out CubeWorlds - Amazing 3D puzzle game! 🎃🎮');
+            window.open(
+                `https://twitter.com/intent/tweet?url=${url}&text=${text}`,
+                'twitter-share',
+                'width=600,height=400'
+            );
+        }
+
+        function shareToWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Check out CubeWorlds - Amazing 3D puzzle game! 🎃🎮');
+            window.open(
+                `https://wa.me/?text=${text}%20${url}`,
+                'whatsapp-share',
+                'width=600,height=400'
+            );
+        }
+
+        function copyLink() {
+            const url = window.location.href;
+            
+            // Modern Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('Link copied to clipboard! 🎉');
+                }).catch(() => {
+                    fallbackCopy(url);
+                });
+            } else {
+                fallbackCopy(url);
+            }
+        }
+
+        // Fallback copy method for older browsers
+        function fallbackCopy(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('Link copied to clipboard! 🎉');
+            } catch (err) {
+                showToast('Failed to copy. Please copy manually.');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Iframe Loading Management
+        const gameFrame = document.getElementById('game-frame');
+        const gameLoading = document.getElementById('game-loading');
+        const gameContainer = document.getElementById('game-container');
+        
+        let loadingComplete = false;
+        
+        // Function to show game
+        function showGame() {
+            if (loadingComplete) return;
+            loadingComplete = true;
+            
+            gameLoading.style.display = 'none';
+            gameContainer.style.display = 'block';
+            gameContainer.style.opacity = '0';
+            
+            // Fade in animation
+            let opacity = 0;
+            const fadeIn = setInterval(() => {
+                if (opacity >= 1) {
+                    clearInterval(fadeIn);
+                    gameContainer.style.opacity = '1';
+                } else {
+                    gameContainer.style.opacity = opacity;
+                    opacity += 0.1;
+                }
+            }, 50);
+        }
+        
+        // Listen for iframe load event
+        gameFrame.addEventListener('load', () => {
+            setTimeout(showGame, 500);
+        });
+        
+        // Fallback: Show game after 3 seconds regardless of load event
+        // This handles cases where the iframe doesn't trigger load event properly
+        setTimeout(() => {
+            if (!loadingComplete) {
+                console.log('Iframe load event not triggered, showing game anyway...');
+                showGame();
+            }
+        }, 3000);
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Console Easter Egg
+        console.log('%c🎃 Happy Halloween! 🎃', 'font-size: 24px; color: #FF6B35; font-weight: bold;');
+        console.log('%cEnjoy playing CubeWorlds!', 'font-size: 16px; color: #7B2CBF;');
+    </script>
+
+</body>
+</html>
